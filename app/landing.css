@@ -1,0 +1,107 @@
+html:has(body.landing-active) {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body.landing-active {
+  display: block;
+  padding: 0;
+  padding-left: 0;
+  margin: 0;
+  max-width: none;
+  background-color: #faf7f0;
+  color: #271c40;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body.landing-active::before,
+body.landing-active::after {
+  display: none;
+}
+
+.landing-shell {
+  --wl-plum: #271c40;
+  --wl-purple: #4a3a82;
+  --wl-periwinkle: #708ff5;
+  --wl-sky: #94c4ff;
+  --wl-lavender: #d3c2ff;
+  --wl-lilac: #f1d3fd;
+  --wl-berry: #963153;
+  --wl-pink: #ff81b2;
+  --wl-rose: #fec2df;
+  --wl-cream: #faf7f0;
+  --wl-muted: #666666;
+  background-color: var(--wl-cream);
+  color: var(--wl-plum);
+  font-family: var(--font-inter), "Inter", sans-serif;
+  min-height: 100vh;
+}
+
+.landing-shell .font-display {
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+}
+
+.landing-shell .font-body {
+  font-family: var(--font-inter), "Inter", sans-serif;
+}
+
+.landing-shell .font-lato {
+  font-family: var(--font-lato), "Lato", sans-serif;
+}
+
+/* Exact hero sky gradient from source.html (.framer-np28ob) */
+.hero-sky {
+  background: linear-gradient(
+    180deg,
+    #1a5ceb 2.18%,
+    #778bf2 16%,
+    #e891e3 36%,
+    #6b50cf 64%,
+    #07041f 92%
+  );
+}
+
+/* Exact glowing sun orb behind wordmark from source.html (.framer-1ekse5) */
+.hero-sun-orb {
+  background-color: #728bf3;
+  border-radius: 999px;
+  filter: blur(60px);
+  box-shadow: 0 0 26px 155px #fd8fd4;
+}
+
+/* Exact deep plum Bento & testimonial cards (#271c40) from source.html */
+.plum-card {
+  background-color: #271c40;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(148, 196, 255, 0.12), transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(255, 129, 178, 0.12), transparent 50%);
+  border: 1px solid rgba(211, 194, 255, 0.08);
+  box-shadow: 0 24px 60px -28px rgba(39, 28, 64, 0.48);
+}
+
+/* Monumental DM Sans hero wordmark */
+.hero-wordmark {
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-size: clamp(4.8rem, 19.5vw, 14rem);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  text-transform: lowercase;
+}
+
+/* Rounded top 60px scenic footer from source.html */
+.footer-scenic {
+  border-top-left-radius: 60px;
+  border-top-right-radius: 60px;
+  background-color: #3659b8;
+  overflow: hidden;
+}
+
+@media (max-width: 809px) {
+  .footer-scenic {
+    border-top-left-radius: 36px;
+    border-top-right-radius: 36px;
+  }
+}

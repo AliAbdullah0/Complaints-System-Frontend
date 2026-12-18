@@ -51,17 +51,14 @@ export interface Complaint {
   statusHistory?: { id: number; oldStatus: string; newStatus: string; changedBy?: number; createdAt: string }[];
 }
 
-// ---------- auth (Next.js routes, cookie-based) ----------
 export const getMe = () =>
   fetch("/api/auth/me").then((r) => (r.ok ? r.json() : null));
 
 export const logout = () => fetch("/api/auth/logout", { method: "POST" });
 
-// ---------- lookups ----------
 export const getCategories = () => req<Category[]>("/api/categories");
 export const getDepartments = () => req<Department[]>("/api/departments");
 
-// ---------- complaints ----------
 export const getComplaints = (filters?: {
   status?: string;
   departmentId?: number;
@@ -104,7 +101,6 @@ export const addResponse = (id: number, staffId: number, text: string) =>
     body: JSON.stringify({ staffId, text }),
   });
 
-// ---------- reports ----------
 export const getSummary = () =>
   req<Record<string, number>>("/api/reports/summary");
 
@@ -117,7 +113,6 @@ export const getByCategory = () =>
 export const getOverTime = () =>
   req<{ date: string; count: number }[]>("/api/reports/over-time");
 
-// ---------- analysis ----------
 export const suggestCategory = (description: string) =>
   req<{ category: string; categoryId: number | null; confidence: number }>(
     "/api/analysis/suggest-category",
