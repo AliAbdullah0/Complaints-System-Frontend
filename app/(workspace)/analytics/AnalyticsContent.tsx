@@ -131,6 +131,7 @@ export default function AnalyticsContent() {
                       {Math.round(chart.max - (chart.max * i) / 4)}
                     </span>
                   ))}
+                  
                 </div>
                 <div className="xl">
                   {series.filter((_, i) => i % Math.ceil(series.length / 6) === 0).map((s) => (
